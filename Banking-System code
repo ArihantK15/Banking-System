@@ -1,0 +1,70 @@
+database = {
+    1: ["Arihant", "123", 34000],
+    2: ["Sharaj", "345", 98000],
+    3: ["Namay", "789", 45000],
+    4: ["Nidhi", "32", 0],
+    5: ["Admin", "admin@123"]
+}
+
+class Bank:
+    def __init__(self,name,account):
+        self.name = input(name)
+        self.account = input(account)
+
+    def admin_access(self):
+        for key, value in database.items():
+            if self.name == "Admin" and value[1] == self.account:
+                print("Welcome Admin")
+                return
+        print("Access Denied")
+
+    def account_balance(self):
+        for key, value in database.items():
+            if value[0] == self.name and value[1] == self.account:
+                print(f"Welcome: {value[0]}")
+                print(f"Account Number: {value[1]}")
+                print(f"Current Balance: {value[2]}")
+                print("\nPlease Select The Option")
+                print("1. Deposit")
+                print("2. Debit")
+                try:
+                    option = int(input("Enter Your Option: "))
+                    if option == 1:
+                        self.deposit(value)
+                    elif option == 2:
+                        self.debit(value)
+                    else:
+                        print("Invalid Option")
+                except ValueError:
+                    print("Please enter a valid number.")
+                return
+        print("User Not Found")
+
+    def deposit(self, value):
+        try:
+            amount_deposit = int(input("Enter Amount to be Deposited: "))
+            value[2] += amount_deposit
+            print("Amount Deposited:", amount_deposit)
+            print("New Balance:", value[2])
+        except ValueError:
+            print("Invalid amount entered.")
+
+    def debit(self, value):
+        try:
+            amount_debit = int(input("Enter Amount to be Debited: "))
+            if amount_debit > value[2]:
+                print("Insufficient Balance")
+            else:
+                value[2] -= amount_debit
+                print("Amount Debited:", amount_debit)
+                print("New Balance:", value[2])
+        except ValueError:
+            print("Invalid amount entered.")
+
+login_name = input("Enter Your Name: ")
+login_account = input("Enter Your Account Number: ")
+User = Bank(login_name, login_account)
+if login_name=="Admin" and login_account=="admin@123":
+  User.admin_access()
+else:
+  User.account_balance()
